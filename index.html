@@ -41,7 +41,7 @@ function show() {
   shape(svg, "polyline", {points: `${p.sx},${p.sy} ${p.sx},${p.y} ${p.x},${p.y}`, fill: "none", stroke: "#40d9ff", "stroke-width": 1.2});
   shape(svg, "circle", {cx: p.sx, cy: p.sy, r: 2, fill: "#59ff8c"});
   shape(svg, "circle", {cx: p.x, cy: p.y, r: 2.4, fill: "#ff8c33"});
-  label(svg, p.sx, p.sy + 7, "#59ff8c", p.start);
+  label(svg, p.sx, p.y > p.sy ? p.sy - 4 : p.sy + 7, "#59ff8c", p.start);
   label(svg, p.x, p.y - 4, "#ffb266", p.title);
   const list = el("ol");
   for (const s of p.steps.split("\n")) el("li", s.replace(/^\d+\. /, ""), list);
